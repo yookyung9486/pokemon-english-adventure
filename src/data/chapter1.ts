@@ -1,0 +1,196 @@
+import type { ChapterData } from '@/types'
+
+export const CHAPTER_1: ChapterData = {
+  id: 1,
+  title: 'A New Journey',
+  bookTitle: "Ash's Big Challenge",
+  storyLines: [
+    'Ash is starting a new journey.',
+    'Professor Oak gives Ash a special mission.',
+    'Ash, Misty and Brock head for the Orange Islands.',
+    'A new adventure is about to begin.',
+  ],
+  storyEmoji: '🌅',
+  storySetting: 'Pallet Town',
+  missionChunks: [
+    { id: 1, phrase: 'start a journey', simpleEnglish: 'begin a trip', emoji: '🚀' },
+    { id: 2, phrase: 'give a mission', simpleEnglish: 'tell someone a special job', emoji: '📋' },
+    { id: 3, phrase: 'head for', simpleEnglish: 'go toward a place', emoji: '🗺️' },
+    { id: 4, phrase: "can't wait", simpleEnglish: 'feel very excited', emoji: '⚡' },
+    { id: 5, phrase: 'be about to', simpleEnglish: 'going to happen very soon', emoji: '⏰' },
+  ],
+  keySentences: [
+    {
+      id: 1,
+      english: 'Ash was ready to start a new journey.',
+      korean: '애쉬는 새로운 여행을 시작할 준비가 되었다.',
+      chunks: [
+        { text: 'Ash', meaning: "the main character's name" },
+        { text: 'was ready to', meaning: 'had prepared and was able to do something' },
+        { text: 'start a new journey', meaning: 'begin a brand new adventure trip' },
+      ],
+    },
+    {
+      id: 2,
+      english: 'Professor Oak gave Ash a special mission.',
+      korean: '오박사는 애쉬에게 특별한 임무를 주었다.',
+      chunks: [
+        { text: 'Professor Oak', meaning: "Ash's Pokemon mentor and scientist" },
+        { text: 'gave Ash', meaning: 'handed or provided something to Ash' },
+        { text: 'a special mission', meaning: 'an important and unique job to do' },
+      ],
+    },
+    {
+      id: 3,
+      english: 'The group headed for the Orange Islands.',
+      korean: '일행은 오렌지 제도로 향했다.',
+      chunks: [
+        { text: 'The group', meaning: 'Ash, Misty, and Brock together' },
+        { text: 'headed for', meaning: 'started traveling toward a place' },
+        { text: 'the Orange Islands', meaning: 'a warm tropical island region' },
+      ],
+    },
+    {
+      id: 4,
+      english: "Ash couldn't wait to get there.",
+      korean: '애쉬는 빨리 가고 싶었다.',
+      chunks: [
+        { text: 'Ash', meaning: "the main character's name" },
+        { text: "couldn't wait", meaning: 'was very excited and impatient' },
+        { text: 'to get there', meaning: 'to arrive at that place' },
+      ],
+    },
+    {
+      id: 5,
+      english: 'A new adventure was about to begin.',
+      korean: '새로운 모험이 시작되려고 했다.',
+      chunks: [
+        { text: 'A new adventure', meaning: 'an exciting new experience' },
+        { text: 'was about to', meaning: 'was going to happen very soon' },
+        { text: 'begin', meaning: 'start for the first time' },
+      ],
+    },
+  ],
+  wordSpotlight: [
+    { word: 'journey', definition: 'a long trip', emoji: '🗺️' },
+    { word: 'mission', definition: 'an important job', emoji: '📋' },
+    { word: 'adventure', definition: 'an exciting experience', emoji: '⚡' },
+    { word: 'island', definition: 'land surrounded by water', emoji: '🏝️' },
+    { word: 'professor', definition: 'a teacher with special knowledge', emoji: '👨‍🔬' },
+  ],
+  battleQuiz: [
+    {
+      id: 1,
+      question: '"head for" means:',
+      choices: ['sleep at', 'go toward', 'run away from', 'look for'],
+      answer: 1,
+      xpReward: 10,
+      attackName: 'Thunderbolt',
+    },
+    {
+      id: 2,
+      question: '"can\'t wait" means:',
+      choices: ['excited', 'angry', 'tired', 'confused'],
+      answer: 0,
+      xpReward: 10,
+      attackName: 'Quick Attack',
+    },
+    {
+      id: 3,
+      question: '"mission" means:',
+      choices: ['food', 'special job', 'toy', 'place'],
+      answer: 1,
+      xpReward: 10,
+      attackName: 'Thunder Shock',
+    },
+  ],
+  storyQuest: [
+    {
+      id: 1,
+      question: 'Who gave Ash a mission?',
+      choices: ['Pikachu', 'Professor Oak', 'Brock'],
+      answer: 1,
+    },
+    {
+      id: 2,
+      question: 'Where are they going?',
+      choices: ['Orange Islands', 'Viridian City', 'Pallet Town'],
+      answer: 0,
+    },
+    {
+      id: 3,
+      question: 'How did Ash feel?',
+      choices: ['Excited', 'Sleepy', 'Sad'],
+      answer: 0,
+    },
+  ],
+  rewards: {
+    xp: 100,
+    coins: 30,
+    badge: {
+      id: 'new-journey',
+      name: 'New Journey Badge',
+      emoji: '🌟',
+      description: 'Completed Chapter 1: A New Journey',
+    },
+    unlocksChapter: 2,
+  },
+}
+
+export const STARTERS_INFO = {
+  pikachu: {
+    id: 'pikachu' as const,
+    name: 'Pikachu',
+    emoji: '⚡',
+    type: 'Electric',
+    typeColor: '#FFCB05',
+    bgGradient: 'from-yellow-900/60 to-poke-darker',
+    ringColor: 'border-poke-yellow',
+    moves: ['Thunder Shock', 'Quick Attack', 'Thunderbolt', 'Electro Ball'],
+    description: '모험을 좋아해요! 전기로 적을 물리쳐요.',
+    attackEmoji: '⚡',
+  },
+  charmander: {
+    id: 'charmander' as const,
+    name: 'Charmander',
+    emoji: '🔥',
+    type: 'Fire',
+    typeColor: '#FF6D00',
+    bgGradient: 'from-orange-900/60 to-poke-darker',
+    ringColor: 'border-orange-400',
+    moves: ['Ember', 'Scratch', 'Flamethrower', 'Dragon Rage'],
+    description: '용감하고 불같아요! 뜨거운 불꽃으로 싸워요.',
+    attackEmoji: '🔥',
+  },
+  squirtle: {
+    id: 'squirtle' as const,
+    name: 'Squirtle',
+    emoji: '💧',
+    type: 'Water',
+    typeColor: '#29B6F6',
+    bgGradient: 'from-blue-900/60 to-poke-darker',
+    ringColor: 'border-blue-400',
+    moves: ['Water Gun', 'Tackle', 'Bubble Beam', 'Withdraw'],
+    description: '침착하고 멋져요! 물로 적을 물리쳐요.',
+    attackEmoji: '💧',
+  },
+  bulbasaur: {
+    id: 'bulbasaur' as const,
+    name: 'Bulbasaur',
+    emoji: '🌿',
+    type: 'Grass',
+    typeColor: '#66BB6A',
+    bgGradient: 'from-green-900/60 to-poke-darker',
+    ringColor: 'border-green-400',
+    moves: ['Vine Whip', 'Tackle', 'Razor Leaf', 'Sleep Powder'],
+    description: '지혜롭고 차분해요! 자연의 힘으로 싸워요.',
+    attackEmoji: '🌿',
+  },
+}
+
+export const ALL_CHAPTERS = [
+  { id: 1, title: 'A New Journey', emoji: '🌅', unlocked: true },
+  { id: 2, title: 'The First Gym', emoji: '🏟️', unlocked: false },
+  { id: 3, title: 'Team Rocket Strikes', emoji: '🚀', unlocked: false },
+  { id: 4, title: 'The Orange League', emoji: '🏆', unlocked: false },
+]
