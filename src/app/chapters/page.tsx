@@ -5,6 +5,7 @@ import StarsBg from '@/components/StarsBg'
 import GameNav from '@/components/GameNav'
 import PokeButton from '@/components/PokeButton'
 import { getGameState } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 import { ALL_CHAPTERS } from '@/data/chapter1'
 import type { GameState } from '@/types'
 
@@ -13,8 +14,9 @@ export default function ChaptersPage() {
   const [state, setState] = useState<GameState | null>(null)
 
   useEffect(() => {
+    if (!getSession()) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
     setState(s)
   }, [router])
 

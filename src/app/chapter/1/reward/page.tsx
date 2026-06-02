@@ -5,6 +5,7 @@ import StarsBg from '@/components/StarsBg'
 import XPBar from '@/components/XPBar'
 import PokeButton from '@/components/PokeButton'
 import { getGameState, saveGameState, addXPAndCoins, updateChapterProgress, unlockChapter } from '@/lib/storage'
+import { getSession, syncProgressToSupabase } from '@/lib/auth'
 import { CHAPTER_1 } from '@/data/chapter1'
 import type { TrainerData } from '@/types'
 
@@ -15,15 +16,15 @@ export default function RewardPage() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
+    if (!getSession()) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
 
     const ch = s.chapterProgress[1]
-    let updatedTrainer: TrainerData
 
     if (!ch?.completed) {
       const { xp, coins } = CHAPTER_1.rewards
-      updatedTrainer = addXPAndCoins(xp, coins)
+      addXPAndCoins(xp, coins)
       updateChapterProgress(1, { completed: true, xpEarned: xp })
       unlockChapter(2)
 
@@ -35,6 +36,12 @@ export default function RewardPage() {
           saveGameState(latest)
         }
         setTrainer(latest.trainer)
+
+        // Sync to Supabase
+        const session = getSession()
+        if (session) {
+          syncProgressToSupabase(session.trainerId, latest.trainer, latest.chapterProgress)
+        }
       }
     } else {
       setTrainer(s.trainer)

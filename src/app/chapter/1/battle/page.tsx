@@ -5,6 +5,7 @@ import StarsBg from '@/components/StarsBg'
 import HPBar from '@/components/HPBar'
 import PokeButton from '@/components/PokeButton'
 import { getGameState, updateChapterProgress, addXPAndCoins } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 import { CHAPTER_1, STARTERS_INFO } from '@/data/chapter1'
 import type { StarterType } from '@/types'
 
@@ -29,8 +30,9 @@ export default function BattlePage() {
   const questions = CHAPTER_1.battleQuiz
 
   useEffect(() => {
+    if (!getSession()) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
     setStarter(s.trainer.starter)
   }, [router])
 

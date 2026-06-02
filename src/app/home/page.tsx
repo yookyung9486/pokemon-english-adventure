@@ -7,6 +7,7 @@ import XPBar from '@/components/XPBar'
 import PokemonSprite from '@/components/PokemonSprite'
 import PokeButton from '@/components/PokeButton'
 import { getGameState } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 import { STARTERS_INFO } from '@/data/chapter1'
 import type { GameState } from '@/types'
 
@@ -15,8 +16,10 @@ export default function HomePage() {
   const [state, setState] = useState<GameState | null>(null)
 
   useEffect(() => {
+    const session = getSession()
+    if (!session) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
     setState(s)
   }, [router])
 

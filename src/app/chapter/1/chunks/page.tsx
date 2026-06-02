@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import StarsBg from '@/components/StarsBg'
 import PokeButton from '@/components/PokeButton'
 import { getGameState, updateChapterProgress } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 import { CHAPTER_1 } from '@/data/chapter1'
 
 export default function ChunksPage() {
@@ -13,8 +14,9 @@ export default function ChunksPage() {
   const [explored, setExplored] = useState<Set<number>>(new Set())
 
   useEffect(() => {
+    if (!getSession()) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
     setReady(true)
   }, [router])
 

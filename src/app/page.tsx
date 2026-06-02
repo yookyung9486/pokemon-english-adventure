@@ -1,16 +1,17 @@
 'use client'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { isSetupComplete } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 
 export default function RootPage() {
   const router = useRouter()
 
   useEffect(() => {
-    if (isSetupComplete()) {
+    const session = getSession()
+    if (session) {
       router.replace('/home')
     } else {
-      router.replace('/setup')
+      router.replace('/login')
     }
   }, [router])
 

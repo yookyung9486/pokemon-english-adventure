@@ -5,6 +5,7 @@ import StarsBg from '@/components/StarsBg'
 import PokeButton from '@/components/PokeButton'
 import { STARTERS_INFO } from '@/data/chapter1'
 import { getDefaultGameState, saveGameState } from '@/lib/storage'
+import { registerTrainer } from '@/lib/auth'
 import type { StarterType } from '@/types'
 
 const STARTERS: StarterType[] = ['pikachu', 'charmander', 'squirtle', 'bulbasaur']
@@ -15,6 +16,7 @@ export default function SetupPage() {
   const [selected, setSelected] = useState<StarterType | null>(null)
   const [step, setStep] = useState<'name' | 'starter'>('name')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   function handleNameSubmit() {
     if (!name.trim() || name.trim().length < 2) {
@@ -25,8 +27,19 @@ export default function SetupPage() {
     setStep('starter')
   }
 
-  function handleStart() {
+  async function handleStart() {
     if (!selected) return
+    setLoading(true)
+    setError('')
+
+    const result = await registerTrainer(name.trim(), selected)
+    if (result.error) {
+      setError(result.error)
+      setLoading(false)
+      return
+    }
+
+    // Save initial game state to localStorage
     const state = getDefaultGameState(name.trim(), selected)
     saveGameState(state)
     router.push('/home')
@@ -35,8 +48,8 @@ export default function SetupPage() {
   return (
     <div className="min-h-screen flex flex-col pb-6">
       <StarsBg />
-
       <div className="max-w-md mx-auto w-full px-4 pt-10 flex flex-col gap-6 flex-1">
+
         {/* Logo */}
         <div className="text-center">
           <p
@@ -51,9 +64,7 @@ export default function SetupPage() {
           >
             ENGLISH<br />ADVENTURE
           </h1>
-          <p className="text-white/40 text-xs mt-2 font-bold tracking-widest uppercase">
-            새 트레이너 시작
-          </p>
+          <p className="text-white/40 text-xs mt-2 font-bold">새 트레이너 등록</p>
         </div>
 
         {step === 'name' ? (
@@ -80,10 +91,17 @@ export default function SetupPage() {
                 autoFocus
               />
               {error && <p className="text-poke-red text-xs mt-2 font-bold">{error}</p>}
+              <p className="text-white/30 text-[10px] mt-4">💡 처음 비밀번호는 1111이에요</p>
             </div>
             <PokeButton variant="yellow" fullWidth onClick={handleNameSubmit}>
               ▶ 다음
             </PokeButton>
+            <button
+              onClick={() => router.push('/login')}
+              className="text-white/30 text-xs text-center hover:text-white/50 transition-colors"
+            >
+              이미 계정이 있어요 → 로그인
+            </button>
           </div>
         ) : (
           <div className="flex flex-col gap-5 animate-fade-up">
@@ -122,10 +140,7 @@ export default function SetupPage() {
                     <div className="font-bold text-sm text-white">{info.name}</div>
                     <div
                       className="text-[9px] mt-1 uppercase"
-                      style={{
-                        color: info.typeColor,
-                        fontFamily: '"Press Start 2P", monospace',
-                      }}
+                      style={{ color: info.typeColor, fontFamily: '"Press Start 2P", monospace' }}
                     >
                       {info.type}
                     </div>
@@ -141,8 +156,14 @@ export default function SetupPage() {
               <div className="game-card border-poke-yellow/40 animate-fade-up">
                 <p className="text-white/70 text-sm text-center">
                   <span className="text-poke-yellow font-bold">{STARTERS_INFO[selected].name}</span>
-                  {' '}이/가 영어 모험에 함께해요! 🎉
+                  {' '}이/가 함께해요! 🎉
                 </p>
+              </div>
+            )}
+
+            {error && (
+              <div className="bg-poke-red/20 border border-poke-red/50 rounded-lg px-4 py-2.5">
+                <p className="text-poke-red text-xs font-bold text-center">{error}</p>
               </div>
             )}
 
@@ -150,9 +171,9 @@ export default function SetupPage() {
               variant="yellow"
               fullWidth
               onClick={handleStart}
-              disabled={!selected}
+              disabled={!selected || loading}
             >
-              ▶ 모험 시작!
+              {loading ? '등록 중...' : '▶ 모험 시작!'}
             </PokeButton>
 
             <button

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import StarsBg from '@/components/StarsBg'
 import GameNav from '@/components/GameNav'
 import { getGameState } from '@/lib/storage'
+import { getSession } from '@/lib/auth'
 import { STARTERS_INFO } from '@/data/chapter1'
 import type { StarterType } from '@/types'
 
@@ -14,8 +15,9 @@ export default function CollectionPage() {
   const [myStarter, setMyStarter] = useState<StarterType | null>(null)
 
   useEffect(() => {
+    if (!getSession()) { router.replace('/login'); return }
     const s = getGameState()
-    if (!s?.setupComplete) { router.replace('/setup'); return }
+    if (!s) { router.replace('/login'); return }
     setMyStarter(s.trainer.starter)
   }, [router])
 
