@@ -39,12 +39,23 @@ export async function registerTrainer(
       p_password: '1111',
       p_starter: starter,
     })
-    if (error) return { error: '서버 오류가 발생했어요. 다시 시도해주세요.' }
-    if (data?.error) return { error: data.error }
+
+    if (error) {
+      console.error('Register error:', error)
+      if (error.message?.includes('unique') || error.code === '23505') {
+        return { error: '이미 사용 중인 이름이에요! 다른 이름을 써보세요.' }
+      }
+      return { error: `오류: ${error.message ?? '알 수 없는 오류'}` }
+    }
+
+    if (!data) return { error: '서버 응답이 없어요. 잠시 후 다시 시도해주세요.' }
+    if (data.error) return { error: data.error }
+
     const session: Session = { trainerId: data.id, trainerName: data.name }
     saveSession(session)
     return { session }
-  } catch {
+  } catch (e) {
+    console.error('Register exception:', e)
     return { error: '네트워크 오류예요. 인터넷 연결을 확인해주세요.' }
   }
 }
@@ -58,12 +69,20 @@ export async function loginTrainer(
       p_name: name,
       p_password: password,
     })
-    if (error) return { error: '서버 오류가 발생했어요. 다시 시도해주세요.' }
-    if (data?.error) return { error: data.error }
+
+    if (error) {
+      console.error('Login error:', error)
+      return { error: `오류: ${error.message ?? '알 수 없는 오류'}` }
+    }
+
+    if (!data) return { error: '이름 또는 비밀번호가 틀렸어요!' }
+    if (data.error) return { error: data.error }
+
     const session: Session = { trainerId: data.id, trainerName: data.name }
     saveSession(session)
     return { data }
-  } catch {
+  } catch (e) {
+    console.error('Login exception:', e)
     return { error: '네트워크 오류예요. 인터넷 연결을 확인해주세요.' }
   }
 }
@@ -79,10 +98,17 @@ export async function changePassword(
       p_old_password: oldPassword,
       p_new_password: newPassword,
     })
-    if (error) return { error: '서버 오류가 발생했어요.' }
-    if (data?.error) return { error: data.error }
+
+    if (error) {
+      console.error('Change password error:', error)
+      return { error: `오류: ${error.message ?? '알 수 없는 오류'}` }
+    }
+
+    if (!data) return { error: '오류가 발생했어요.' }
+    if (data.error) return { error: data.error }
     return { success: true }
-  } catch {
+  } catch (e) {
+    console.error('Change password exception:', e)
     return { error: '네트워크 오류예요.' }
   }
 }
@@ -93,7 +119,7 @@ export async function syncProgressToSupabase(
   chapterProgress: Record<number, ChapterProgressItem>
 ): Promise<void> {
   try {
-    await supabase
+    const { error } = await supabase
       .from('trainers')
       .update({
         xp: trainer.xp,
@@ -106,7 +132,9 @@ export async function syncProgressToSupabase(
         updated_at: new Date().toISOString(),
       })
       .eq('id', trainerId)
-  } catch {
-    // Silent fail - localStorage still has the data
+
+    if (error) console.error('Sync error:', error)
+  } catch (e) {
+    console.error('Sync exception:', e)
   }
 }
